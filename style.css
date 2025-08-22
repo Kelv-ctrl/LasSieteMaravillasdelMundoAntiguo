@@ -1,0 +1,423 @@
+/* ============================================= */
+/* ========= CONFIGURACIÓN Y VARIABLES ========= */
+/* ============================================= */
+:root {
+    --color-arena: rgb(240, 230, 210);
+    --color-marmol: rgb(255, 253, 249);
+    --color-dorado: rgb(212, 175, 55);
+    --color-piedra-oscura: rgb(51, 51, 51);
+    --color-piedra-clara: rgb(136, 136, 136);
+}
+
+/* Reset básico */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Estilos generales */
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background-color: var(--color-arena);
+    color: var(--color-piedra-oscura);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================= */
+/* ================ ENCABEZADO ================ */
+/* ============================================= */
+.encabezado-sitio {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.contenedor-titulo {
+    background-color: var(--color-piedra-oscura);
+    color: var(--color-marmol);
+    padding: 1.5rem 2rem;
+    transition: padding 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.contenedor-titulo h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.5rem;
+    margin: 0;
+    transition: font-size 0.3s ease-in-out;
+}
+
+.contenedor-titulo h1 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contenedor-titulo h1 a:hover {
+    color: var(--color-dorado);
+}
+
+.encabezado-sitio.desplazado .contenedor-titulo {
+    padding: 0.8rem 2rem;
+}
+
+.encabezado-sitio.desplazado .contenedor-titulo h1 {
+    font-size: 1.8rem;
+}
+
+/* Barra de navegación de escritorio */
+.nav-principal {
+    background-color: var(--color-piedra-oscura);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border-top: 2px solid;
+    border-image: linear-gradient(to right, 
+        rgba(51, 51, 51, 0), 
+        var(--color-dorado), 
+        rgba(51, 51, 51, 0)) 1;
+    border-bottom: 3px solid var(--color-dorado);
+}
+
+.contenido-nav {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.8rem 2rem;
+}
+
+#enlaces-nav-escritorio {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    gap: 0.5rem;
+}
+
+#enlaces-nav-escritorio li a {
+    color: var(--color-marmol);
+    text-decoration: none;
+    padding: 0.5rem 1.5rem;
+    margin: 0;
+    font-size: 1rem;
+    background-color: rgba(212, 175, 55, 0.15);
+    border: 1px solid rgba(212, 175, 55, 0.6);
+    border-radius: 5px;
+    display: block;
+    transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#enlaces-nav-escritorio li a:hover {
+    background-color: var(--color-dorado);
+    color: var(--color-piedra-oscura);
+    border-color: var(--color-dorado);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+/* Botón de hamburguesa (oculto por defecto) */
+.hamburguesa {
+    display: none; 
+    background: transparent;
+    border: none;
+    color: var(--color-marmol);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+/* Menú deslizable para móvil (oculto por defecto) */
+#enlaces-nav-movil {
+    display: none;
+    list-style: none;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100%;
+    background-color: var(--color-piedra-oscura);
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
+    margin: 0;
+    transition: right 0.4s ease-in-out;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    z-index: 1006;
+}
+
+#enlaces-nav-movil.activo {
+    display: flex;
+    right: 0;
+}
+
+.encabezado-nav {
+    color: var(--color-dorado);
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 1.5rem;
+    border-bottom: 2px solid var(--color-dorado);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#enlaces-nav-movil li a {
+    color: var(--color-marmol);
+    text-decoration: none;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--color-piedra-clara);
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+#enlaces-nav-movil li a:hover {
+    background-color: rgba(212, 175, 55, 0.2);
+}
+
+/* ============================================= */
+/* ========= SECCIÓN DE INTRODUCCIÓN ========= */
+/* ============================================= */
+.seccion-introduccion {
+    max-width: 1100px;
+    margin: 4rem auto;
+    padding: 3rem 4rem;
+    text-align: center;
+    background: linear-gradient(145deg, #FFFEFC, #F8F6F2);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-left: 5px solid var(--color-dorado);
+    border-right: 5px solid var(--color-dorado);
+}
+
+.seccion-introduccion h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: rgb(212, 175, 55);
+    margin-bottom: 1.5rem;
+}
+
+.seccion-introduccion p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+}
+
+/* ============================================= */
+/* ===== SECCIONES DE LAS MARAVILLAS (MAIN) ===== */
+/* ============================================= */
+.seccion-maravilla {
+    scroll-margin-top: 10rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0 3rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 3rem;
+    background-color: var(--color-marmol);
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.seccion-maravilla.visible { opacity: 1; transform: translateY(0); }
+
+.seccion-maravilla h2 {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    align-self: end;
+    margin-bottom: 1rem;
+}
+.seccion-maravilla .contenido-maravilla {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    align-self: start;
+}
+.seccion-maravilla .contenedor-imagen-maravilla {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+}
+
+.seccion-maravilla.reverso h2,
+.seccion-maravilla.reverso .contenido-maravilla {
+    grid-column: 2 / 3;
+}
+.seccion-maravilla.reverso .contenedor-imagen-maravilla {
+    grid-column: 1 / 2;
+}
+
+.contenedor-imagen-maravilla { 
+    height: 100%; 
+    min-height: 400px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    overflow: hidden;
+    border: 3px solid var(--color-dorado);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    background-color: var(--color-marmol);
+}
+
+.contenedor-imagen-maravilla img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    transition: transform 0.4s ease; 
+}
+.contenedor-imagen-maravilla img:hover { transform: scale(1.05); }
+
+.seccion-maravilla h2 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--color-dorado);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    border-bottom: 2px solid var(--color-arena);
+    padding-bottom: 0.5rem;
+}
+
+.info-maravilla p { margin-bottom: 1rem; font-size: 1.1rem; }
+.info-maravilla h3 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--color-piedra-oscura);
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--color-piedra-clara);
+}
+.info-maravilla ul { list-style: none; padding-left: 0; margin-top: 1.5rem; }
+.info-maravilla ul li { margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative; }
+.info-maravilla ul li::before { content: '🏛️'; position: absolute; left: 0; top: 0; color: var(--color-dorado); }
+
+
+/* ============================================= */
+/* ========= NUEVA SECCIÓN DE LEGADO ========= */
+/* ============================================= */
+.seccion-legado {
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 3rem;
+    text-align: center;
+    background-color: var(--color-marmol);
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-top: 4px solid var(--color-dorado);
+}
+
+.seccion-legado h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: var(--color-piedra-oscura);
+    margin-bottom: 2rem;
+}
+
+.seccion-legado p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: 0 auto 1.5rem auto;
+}
+
+/* ============================================= */
+/* ================== FOOTER ================== */
+/* ============================================= */
+.pie-pagina-principal {
+    background-color: var(--color-piedra-oscura);
+    color: var(--color-arena);
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 4rem;
+    border-top: 3px solid var(--color-dorado);
+}
+.pie-pagina-principal p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+/* ============================================= */
+/* =========== DISEÑO RESPONSIVO =========== */
+/* ============================================= */
+
+/* TABLETS Y MÓVILES (PANTALLAS MENORES A 992PX) */
+@media (max-width: 992px) {
+    .contenedor-titulo h1 { font-size: 1.5rem; }
+    .encabezado-sitio.desplazado .contenedor-titulo { padding: 0.5rem 1.5rem; }
+    .encabezado-sitio.desplazado .contenedor-titulo h1 { font-size: 1.2rem; }
+    .hamburguesa { display: block; position: absolute; right: 1.5rem; top: 50%; transform: translateY(-50%); z-index: 5; }
+    .nav-principal { display: none; }
+    
+    .seccion-maravilla,
+    .seccion-maravilla.reverso {
+        display: flex;
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1.5rem;
+        grid-template-columns: unset;
+        grid-template-rows: unset;
+        grid-column: unset;
+    }
+    
+    .seccion-maravilla h2 { order: 1; align-self: auto; font-size: 2rem; }
+    .seccion-maravilla .contenedor-imagen-maravilla { order: 2; align-self: auto; }
+    .seccion-maravilla .contenido-maravilla { order: 3; align-self: auto; }
+
+    .contenedor-imagen-maravilla {
+        height: auto; /* Se quita la altura fija */
+        aspect-ratio: 4 / 3; /* Se establece una proporción 4:3 */
+        min-height: auto;
+    }
+}
+
+/* MÓVILES PEQUEÑOS (PANTALLAS MENORES A 600PX) */
+@media (max-width: 600px) {
+    .contenedor-titulo h1 { font-size: 1.2rem; }
+    .hamburguesa { right: 1rem; }
+    .encabezado-sitio.desplazado .contenedor-titulo { padding: 0.5rem 1rem; }
+    .encabezado-sitio.desplazado .contenedor-titulo h1 { font-size: 1.1rem; }
+
+    .seccion-introduccion, .seccion-legado {
+        margin: 2rem 1rem;
+        padding: 2rem 1.5rem;
+    }
+    
+    .seccion-maravilla {
+        padding: 1.5rem;
+    }
+    
+    /* El aspect-ratio se hereda, no es necesario redefinirlo */
+}
+
+/* ============================================= */
+/* ========= ESTILOS PARA BOTÓN CERRAR ========= */
+/* ============================================= */
+#boton-cerrar-menu {
+    background: none;
+    border: none;
+    color: var(--color-marmol);
+    font-size: 2.5rem;
+    cursor: pointer;
+    padding: 0 1rem;
+    line-height: 1;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+#boton-cerrar-menu:hover {
+    color: var(--color-dorado);
+    transform: scale(1.1);
+}
